@@ -1,4 +1,4 @@
-// Project Topper PC v10.2 — desktop navigation, motion, and launch polish.
+// Project Topper PC v10.3 — desktop navigation, motion, and launch polish.
 (function () {
   'use strict';
 
@@ -171,7 +171,7 @@
   settingsPage = function () {
     previousSettingsPage();
     $('content').querySelectorAll('p').forEach(function (paragraph) {
-      if (/App Version/i.test(paragraph.textContent)) paragraph.textContent = 'App Version - 10.2';
+      if (/App Version/i.test(paragraph.textContent)) paragraph.textContent = 'App Version - 10.3';
     });
   };
   spPages.settings = settingsPage;
@@ -181,7 +181,7 @@
     const result = previousShowForAbout(page);
     if (page === 'about') {
       $('content').querySelectorAll('p').forEach(function (paragraph) {
-        if (/App Version/i.test(paragraph.textContent)) paragraph.textContent = 'App Version - 10.2';
+        if (/App Version/i.test(paragraph.textContent)) paragraph.textContent = 'App Version - 10.3';
       });
     }
     return result;

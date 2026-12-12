@@ -1,11 +1,13 @@
 # Project Topper for PC
 
-Version: 10.2
+Version: 10.3
 
-The v10.2 PC update refreshes desktop navigation, adds an animated app start
-screen and study-completion feedback, and smooths the Electron window startup.
-Motion effects respect the app's reduced-motion setting and the operating
-system's accessibility preference.
+The v10.3 update adds an offline **Explain Concept** button after each answer
+in practice mode, with chapter-aware concepts and step-by-step solving guidance.
+
+Desktop navigation, the animated app start screen and study-completion
+feedback remain available. Motion effects respect the app's reduced-motion
+setting and the operating system's accessibility preference.
 
 Project Topper is a desktop build of the Project Topper Class 8 CBSE study app.
 

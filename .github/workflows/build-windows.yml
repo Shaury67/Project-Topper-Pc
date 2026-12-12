@@ -34,7 +34,8 @@ jobs:
           $installer = Get-ChildItem -Path "dist" -Filter "*.exe" | Select-Object -First 1 -ExpandProperty FullName
           $releaseTag = "${{ github.ref_name }}"
           if ("${{ github.event_name }}" -eq "workflow_dispatch") {
-            $releaseTag = "v10.1.1"
+            $version = (Get-Content "package.json" -Raw | ConvertFrom-Json).version
+            $releaseTag = "v$version"
           }
           $oldAsset = gh release view "v10.1" --repo "${{ github.repository }}" --json assets --jq '.assets[]?.name' 2>$null
           if ($oldAsset -contains "Project-Topper-Windows-x64.zip") {

@@ -1,0 +1,18 @@
+{
+  "name": "project-topper-pc",
+  "version": "9.0.0",
+  "description": "Project Topper - Class 8 CBSE desktop app",
+  "author": "Shaury",
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "make-icon": "node make-icon.js",
+    "build": "npm run make-icon && electron-packager . \"Project Topper\" --platform=win32 --arch=x64 --asar --out=dist --overwrite --icon=icon.ico --app-version=9.0.0 --product-name=\"Project Topper\""
+  },
+  "devDependencies": {
+    "electron": "^39.2.7",
+    "@electron/packager": "^18.3.6",
+    "png-to-ico": "^3.0.1"
+  }
+}

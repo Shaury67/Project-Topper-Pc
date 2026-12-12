@@ -1,0 +1,3 @@
+const uploadedSolutionIds=Array.from({length:21},(_,i)=>i);
+const previousUploadedSolutions=chapterSolutions;
+chapterSolutions=function(i){if(!uploadedSolutionIds.includes(Number(i)))return previousUploadedSolutions(i);guard(()=>{current='resource';const u='Study PDFs/'+i+'-solutions.pdf';render('<section><button class="soft" onclick="chapter('+i+')">Back to chapter</button><h1>NCERT Solutions</h1><h2>'+esc(lessons[i].title)+'</h2><p>Chapter solution PDF · Offline</p><a class="btn green" href="'+u+'" target="_blank">Open NCERT Solutions PDF</a></section><section><iframe title="NCERT Solutions PDF" src="'+u+'" style="width:100%;height:80vh;border:0"></iframe></section>')})};

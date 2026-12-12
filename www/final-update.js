@@ -1,0 +1,10 @@
+document.title='Project Topper';
+$('drawer').insertAdjacentHTML('beforeend','<button class="soft" onclick="menu(false);show(\'about\')">ⓘ About Us</button>');
+const oldShowFinal=show;
+show=function(p){if(p==='about'){guard(()=>{current='about';render('<section><h1>About Us</h1><h2>Project Topper</h2><p>App Version - 7.0</p><p>Developer - Shaury</p><p>Class 8 CBSE · Learn. Practise. Achieve.</p></section>')});return}oldShowFinal(p)};
+const cleanPrint=()=>{document.querySelectorAll('button').forEach(b=>{if(/\bprint\b/i.test(b.textContent)||/\bprint\s*\(/i.test(b.getAttribute('onclick')||''))b.remove()});document.querySelectorAll('button').forEach(b=>{if(b.textContent.trim()==='Solutions')b.textContent='NCERT Solutions'})};
+const renderFinal=render;render=function(h){renderFinal(h);cleanPrint()};
+const chapterFinal=chapter;chapter=function(i){chapterFinal(i);cleanPrint()};
+const resourceFinal=resource;resource=function(i,t){resourceFinal(i,t);cleanPrint();if(examRun)return;let el=$('content').querySelector('.printdoc');if(!el||!['notes','revision','formula','points'].includes(t))return;let d=expandedStudy[i];let body='<h2>'+esc(d[0])+'</h2><p>'+esc(d[1])+'</p><h3>Worked example / answer method</h3><p>'+esc(d[2])+'</p><h3>Points to remember</h3><p>'+esc(d[3])+'</p><h3>Important questions and answers</h3><ol>'+lessons[i].qa.concat(enrichment[i]||[]).map(([q,a])=>'<li><b>'+esc(q)+'</b> — '+esc(a)+'</li>').join('')+'</ol>';el.insertAdjacentHTML('beforeend',body)};
+chapterSolutions=function(i){guard(()=>{current='resource';let l=lessons[i];render('<section><button class="soft" onclick="chapter('+i+')">← Chapter</button><h1>NCERT Solutions</h1><h2>'+esc(l.title)+'</h2><p>Original practice explanations. Complete textbook exercise answers, including all Figure It Out sets, are not yet available.</p><a class="btn" target="_blank" href="Study PDFs/'+i+'-notes.pdf">Practice answers PDF</a>'+l.qa.concat(enrichment[i]||[]).map(([q,a])=>'<details><summary>'+esc(q)+'</summary><p>'+esc(a)+'</p></details>').join('')+'</section>')})};
+cleanPrint();

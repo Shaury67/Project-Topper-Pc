@@ -8,7 +8,7 @@
   "scripts": {
     "start": "electron .",
     "make-icon": "node make-icon.js",
-    "build": "npm run make-icon && electron-builder --win nsis --x64"
+    "build": "npm run make-icon && electron-builder --win nsis --x64 --publish never"
   },
   "build": {
     "appId": "com.shaury.projecttopper",

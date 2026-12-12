@@ -6,7 +6,7 @@ Project Topper is a desktop build of the Project Topper Class 8 CBSE study app.
 
 ## Download and run
 
-Download `Project-Topper-Windows-x64.zip`, extract it, and run `Project Topper.exe`.
+Download and run `Project-Topper-Setup-<version>.exe`. The installer installs Project Topper for your Windows user and creates a desktop shortcut automatically.
 
 ## Build from source
 
@@ -15,4 +15,4 @@ npm install
 npm run build
 ```
 
-The Windows executable is written to `dist/Project Topper-win32-x64/`.
+The Windows installer executable is written to `dist/`.

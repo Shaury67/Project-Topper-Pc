@@ -8,11 +8,36 @@
   "scripts": {
     "start": "electron .",
     "make-icon": "node make-icon.js",
-    "build": "npm run make-icon && electron-packager . \"Project Topper\" --platform=win32 --arch=x64 --asar --out=dist --overwrite --icon=icon.ico --app-version=10.1.0 --product-name=\"Project Topper\""
+    "build": "npm run make-icon && electron-builder --win nsis --x64 --publish never"
+  },
+  "build": {
+    "appId": "com.shaury.projecttopper",
+    "productName": "Project Topper",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "www/**/*",
+      "icon.ico",
+      "package.json"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "icon.ico",
+      "artifactName": "Project-Topper-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Project Topper"
+    }
   },
   "devDependencies": {
     "electron": "^39.2.7",
-    "@electron/packager": "^18.3.6",
+    "electron-builder": "^26.18.0",
     "png-to-ico": "^3.0.1"
   }
 }

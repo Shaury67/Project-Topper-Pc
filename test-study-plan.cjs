@@ -1,0 +1,25 @@
+const {app,BrowserWindow}=require('electron');
+const assert=require('node:assert/strict');
+app.whenReady().then(async()=>{
+  const win=new BrowserWindow({show:false,webPreferences:{partition:'study-plan-test'}});
+  const run=code=>win.webContents.executeJavaScript(code);
+  const load=()=>win.loadFile('www/index.html');
+  const open=()=>run(`document.querySelector('#drawer button[onclick*="study-plan"]').click(); true`);
+  await load();
+  await run("s.name='Test';save()");
+  await open();
+  const titles=await run("Array.from(document.querySelectorAll('.pt-task button'),b=>b.parentElement.textContent)");
+  assert.equal(new Set(titles).size,21);
+  assert.equal(await run("document.querySelectorAll('.pt-plan section').length"),21);
+  await run("document.querySelector('.pt-plan input').click()");
+  await load();
+  await open();
+  assert.ok(await run("document.querySelector('.pt-plan input').checked"));
+  await run("document.querySelector('.pt-task button').click()");
+  assert.equal(await run("current"),"chapter");
+  await open();
+  await run("document.querySelectorAll('.pt-plan input:not(:checked)').forEach(x=>x.click())");
+  assert.equal(await run("document.querySelector('.pt-plan b').textContent"),"21 / 21 chapters · 20 / 20 days");
+  console.log('Study Plan checks passed');
+  app.exit(0);
+}).catch(error=>{console.error(error);app.exit(1)});
